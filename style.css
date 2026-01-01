@@ -1,0 +1,204 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #111;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.scene {
+  width: 1000px;
+  height: 550px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.sky {
+  height: 60%;
+  position: relative;
+  animation: skyCycle 12s infinite linear;
+}
+
+@keyframes skyCycle {
+  0%   { background: #87ceeb; }   /* day */
+  25%  { background: #ffb347; }   /* sunset */
+  50%  { background: #0b1d3a; }   /* night */
+  75%  { background: #ffb347; }   /* sunrise */
+  100% { background: #87ceeb; }   /* day */
+}
+
+/* SUN MOVEMENT */
+.sun {
+  width: 90px;
+  height: 90px;
+  background: #fff2a8;
+  border-radius: 50%;
+  position: absolute;
+  right: 120px;
+  animation: sunCycle 12s infinite linear;
+  box-shadow: 0 0 40px rgba(255, 230, 150, 0.9);
+}
+
+@keyframes sunCycle {
+  0%   { bottom: 80px; opacity: 1; }   /* day */
+  25%  { bottom: 10px; }               /* sunset */
+  50%  { bottom: -80px; opacity: 0; }  /* below farmland (night) */
+  75%  { bottom: 10px; opacity: 1; }   /* sunrise */
+  100% { bottom: 80px; }               /* day */
+}
+
+/* CLOUDS (VISIBLE ONLY IN DAY) */
+.cloud {
+  position: absolute;
+  width: 120px;
+  height: 40px;
+  background: white;
+  border-radius: 20px;
+  opacity: 0.8;
+  animation: cloudMove 20s linear infinite;
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+}
+
+.cloud::before {
+  width: 50px;
+  height: 50px;
+  left: 15px;
+  top: -25px;
+}
+
+.cloud::after {
+  width: 60px;
+  height: 60px;
+  right: 15px;
+  top: -30px;
+}
+
+.cloud1 {
+  top: 40px;
+  left: -150px;
+}
+
+.cloud2 {
+  top: 90px;
+  left: -250px;
+}
+
+@keyframes cloudMove {
+  to { left: 100%; }
+}
+
+/* LAND */
+.farmland {
+  height: 25%;
+  background: #9acd32;
+}
+
+/* FOREGROUND */
+.grass {
+  position: absolute;
+  bottom: 0;
+  height: 15%;
+  width: 100%;
+  background: #2e8b57;
+}
+
+/* TREES */
+.tree {
+  position: absolute;
+  bottom: 15%;
+}
+
+.tree1 { left: 120px; }
+.tree2 { right: 150px; }
+
+.leaves {
+  width: 80px;
+  height: 80px;
+  background: #3cb371;
+  border-radius: 50%;
+}
+
+.trunk {
+  width: 18px;
+  height: 55px;
+  background: #8b4513;
+  margin: auto;
+}
+
+/* HOUSE */
+.house {
+  position: absolute;
+  bottom: 15%;
+  left: 380px;
+}
+
+.roof {
+  width: 100px;
+  height: 50px;
+  background: #b22222;
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+
+.walls {
+  width: 100px;
+  height: 70px;
+  background: #deb887;
+}
+.leafs {
+  width: 80px;
+  height: 80px;
+  background: #3cb371;
+  border-radius: 50%;
+}
+#leaf1 {
+  position: absolute;
+  top: -40px;
+  left: -2px;
+}
+#leaf2 {
+  position: absolute;
+  top: 3px;
+  left: 15px;
+}
+#leaf3 {
+  position: absolute;
+  top: 3px;
+  left: -15px;
+}
+#leaf4 {
+  position: absolute;
+  top: -40px;
+  left: -1px;
+}
+#leaf5 {
+  position: absolute;
+  top: 3px;
+  left: 15px;
+}
+#leaf6 {
+  position: absolute;
+  top: 3px;
+  left: -15px;
+}
+.door{
+    width: 30px;
+    height: 45px;
+    background: #654321;
+    position: absolute;
+    bottom: 0;
+    left: 35px;
+}
